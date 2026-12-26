@@ -82,6 +82,12 @@
   }
   html {
     @apply font-mono;
+    scroll-padding-top: calc(3.5rem + env(safe-area-inset-top, 0px));
+  }
+  h1,
+  h2,
+  h3 {
+    scroll-margin-top: calc(3.5rem + env(safe-area-inset-top, 0px));
   }
   body {
     @apply bg-background text-foreground antialiased;

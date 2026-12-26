@@ -314,7 +314,7 @@ export function App() {
         <div className="mx-auto flex min-h-14 w-full max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
           <span className="flex min-w-0 items-center gap-3 text-sm font-semibold">
             <Bot className="size-5 shrink-0" aria-hidden="true" />
-            Agent Insights
+            <span className="truncate">Agent Insights</span>
             <Badge>Demo</Badge>
             <span
               className="hidden truncate font-normal text-muted-foreground sm:inline"
@@ -323,19 +323,23 @@ export function App() {
               Static placeholder data
             </span>
           </span>
-          <button
-            type="button"
-            onClick={refresh}
-            disabled={loading}
-            aria-label="Refresh insights"
-            title="Refresh insights"
-            className="inline-flex size-11 shrink-0 items-center justify-center rounded-none px-0 text-sm font-medium transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50"
-          >
-            <RefreshCw
-              className={`size-4 ${loading ? "animate-spin motion-reduce:animate-none" : ""}`}
-              aria-hidden="true"
-            />
-          </button>
+          <div className="flex shrink-0 items-center gap-2">
+            <button
+              type="button"
+              onClick={refresh}
+              aria-busy={loading}
+              aria-label="Refresh insights"
+              title="Refresh insights"
+              className="inline-flex size-11 shrink-0 items-center justify-center rounded-none px-0 text-sm font-medium transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none [&_svg]:size-4 [&_svg]:shrink-0"
+            >
+              <RefreshCw
+                className={
+                  loading ? "animate-spin motion-reduce:animate-none" : ""
+                }
+                aria-hidden="true"
+              />
+            </button>
+          </div>
         </div>
       </header>
 
