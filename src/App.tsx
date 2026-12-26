@@ -292,7 +292,6 @@ function severityBadge(severity: string) {
 
 export function App() {
   const [loading, setLoading] = useState(false);
-  const [refreshedAt, setRefreshedAt] = useState<string | null>(null);
   const timer = useRef<number | null>(null);
 
   const refresh = useCallback(() => {
@@ -300,13 +299,6 @@ export function App() {
     if (timer.current !== null) window.clearTimeout(timer.current);
     timer.current = window.setTimeout(() => {
       setLoading(false);
-      setRefreshedAt(
-        new Date().toLocaleTimeString([], {
-          hour: "2-digit",
-          minute: "2-digit",
-          second: "2-digit",
-        }),
-      );
     }, 900);
   }, []);
 
@@ -319,38 +311,31 @@ export function App() {
   return (
     <div className="min-h-svh bg-background text-foreground">
       <header className="sticky top-0 z-10 border-b border-sidebar-border bg-sidebar text-sidebar-foreground">
-        <div className="mx-auto flex min-h-14 w-full max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-2 sm:px-6 lg:px-8">
-          <span className="flex items-center gap-3 text-sm font-semibold">
-            <span className="flex size-8 items-center justify-center rounded-none bg-primary text-primary-foreground">
-              <Bot className="size-4" aria-hidden="true" />
-            </span>
+        <div className="mx-auto flex min-h-14 w-full max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+          <span className="flex min-w-0 items-center gap-3 text-sm font-semibold">
+            <Bot className="size-5 shrink-0" aria-hidden="true" />
             Agent Insights
             <Badge>Demo</Badge>
-          </span>
-          <div className="flex items-center gap-2">
             <span
-              className="hidden text-xs text-muted-foreground md:block"
+              className="hidden truncate font-normal text-muted-foreground sm:inline"
               aria-live="polite"
             >
-              {loading
-                ? "Refreshing..."
-                : refreshedAt
-                  ? `Refreshed ${refreshedAt}`
-                  : "Static placeholder data"}
+              Static placeholder data
             </span>
-            <button
-              type="button"
-              onClick={refresh}
-              disabled={loading}
-              className="inline-flex h-11 items-center gap-2 rounded-none bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/80 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50"
-            >
-              <RefreshCw
-                className={`size-4 ${loading ? "animate-spin motion-reduce:animate-none" : ""}`}
-                aria-hidden="true"
-              />
-              Refresh
-            </button>
-          </div>
+          </span>
+          <button
+            type="button"
+            onClick={refresh}
+            disabled={loading}
+            aria-label="Refresh insights"
+            title="Refresh insights"
+            className="inline-flex size-11 shrink-0 items-center justify-center rounded-none px-0 text-sm font-medium transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50"
+          >
+            <RefreshCw
+              className={`size-4 ${loading ? "animate-spin motion-reduce:animate-none" : ""}`}
+              aria-hidden="true"
+            />
+          </button>
         </div>
       </header>
 
