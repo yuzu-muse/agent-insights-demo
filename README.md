@@ -13,7 +13,7 @@ Built with React, Vite, Bun, Tailwind CSS and Lucide icons, in a zinc
 monochrome theme with JetBrains Mono and sharp corners. Deployed to GitHub
 Pages by GitHub Actions.
 
-- Site: https://yuzu-muse.github.io/agent-insights-demo/
+- Site: https://yuzu-muse.github.io/spaces/agent-insights-demo/
 - Homepage: https://yuzu-muse.github.io/
 - GitHub: https://github.com/yuzu-muse
 

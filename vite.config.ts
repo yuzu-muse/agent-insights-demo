@@ -4,7 +4,7 @@ import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 
 export default defineConfig({
-  base: "/agent-insights-demo/",
+  base: "/spaces/agent-insights-demo/",
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: {
