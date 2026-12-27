@@ -316,14 +316,14 @@ export function App() {
             <Bot className="size-5 shrink-0" aria-hidden="true" />
             <span className="truncate">Agent Insights</span>
             <Badge>Demo</Badge>
+          </span>
+          <div className="flex shrink-0 items-center gap-2">
             <span
-              className="hidden truncate font-normal text-muted-foreground sm:inline"
+              className="hidden truncate text-sm font-normal text-muted-foreground sm:inline"
               aria-live="polite"
             >
               Static placeholder data
             </span>
-          </span>
-          <div className="flex shrink-0 items-center gap-2">
             <button
               type="button"
               onClick={refresh}
