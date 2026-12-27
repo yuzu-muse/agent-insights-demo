@@ -68,6 +68,7 @@ function parseSessionScrollTop(
     if (typeof parsed !== "object" || parsed === null) return null;
     const blob = parsed as { v?: unknown; savedAt?: unknown; state?: unknown };
     if (blob.v !== 1 || typeof blob.savedAt !== "number") return null;
+    if (blob.savedAt > Date.now()) return null;
     if (Date.now() - blob.savedAt > SESSION_MAX_AGE_MS) return null;
     if (typeof blob.state !== "object" || blob.state === null) return null;
     const scrollTop = (blob.state as { scrollTop?: unknown }).scrollTop;
